@@ -1,0 +1,396 @@
+:root {
+    --primary-color: #fbebd2;
+    --secondary-color: #fbebd2;
+    --accent-color: #ffd700;
+    --text-light: #333333;
+    --text-dark: #2c171c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+header {
+    background-color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    height: auto;
+    min-height: 60px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.logo img {
+    height: 40px;
+    width: auto;
+}
+
+.logo span {
+    font-size: 0.9rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    margin-left: auto;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 0.4rem 0.6rem;
+    transition: color 0.3s ease;
+    font-weight: bold;
+    white-space: nowrap;
+    font-size: 1.0rem;
+    line-height: 1.2;
+    position: relative;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #ffd700;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+main {
+    margin-top: 60px;
+}
+
+section {
+    padding: 4rem 2rem;
+}
+
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('iglesia2.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: var(--text-dark);
+    text-align: center;
+    padding: 8rem 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+.hero p {
+    color: #ffffff;
+}
+
+h1, h2, h3 {
+    color: var(--text-dark);
+    font-weight: bold;
+}
+
+.cta-button, .submit-button {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before, .submit-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.cta-button:hover::before, .submit-button:hover::before {
+    left: 100%;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: #000080;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+}
+
+.about {
+    background-color: var(--primary-color);
+    text-align: center;
+    padding: 6rem 2rem;
+}
+
+.services {
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.service-times {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 400px));
+    gap: 3rem;
+    margin: 3rem auto 0;
+    max-width: 900px;
+}
+
+.service-card {
+    background-color: #ffffff;
+    padding: 3rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    color: var(--text-dark);
+    font-weight: bold;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.service-card h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.service-card p {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.contact {
+    text-align: center;
+    padding-bottom: 0;
+    background-color: #ffffff;
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+}
+
+.map-container {
+    width: 100%;
+    height: 450px;
+    margin-top: 2rem;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px 10px 0 0;
+}
+
+footer {
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+    text-align: center;
+    padding: 1rem;
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 0.5rem 0;
+    }
+    
+    nav ul {
+        margin: 0.5rem 0 0 0;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .logo {
+        margin-bottom: 0.5rem;
+    }
+    
+    .logo span {
+        font-size: 0.8rem;
+    }
+    
+    nav ul li a {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo span {
+        font-size: 0.7rem;
+    }
+    
+    nav ul li a {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .photo-upload-label {
+        width: 100%;
+    }
+}
+
+.events {
+    display: none;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 400px));
+    gap: 3rem;
+    margin: 3rem auto 0;
+    max-width: 900px;
+}
+
+.mission-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mission-card {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    opacity: 1;
+    transform: translateY(50px);
+}
+
+.mission-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #8d7b13, #8d7b13);
+}
+
+.mission-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.mission-card h3 {
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.mission-card p {
+    color: var(--text-light);
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.mission-card ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.mission-card li {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.mission-card li::before {
+    content: '•';
+    color: #0216cf;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    transition: opacity 0.3s ease;
+}
+
+img:hover {
+    opacity: 0.8;
+}
